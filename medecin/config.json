@@ -1,0 +1,7 @@
+{
+  "doctor_alert_number": "212600000001",
+  "patients": {
+    "212600000001": {"id": "P01", "ordonnance": "ordonnance-P01.pdf"},
+    "212600000002": {"id": "P02", "ordonnance": "ordonnance-P02.pdf"}
+  }
+}
