@@ -100,3 +100,36 @@ cloudflared tunnel --url http://localhost:8000
 - L'adresse Internet gratuite du robot change à chaque redémarrage : c'est seulement pour la démonstration.
 - Le jeton de test expire au bout d'un moment : il faut en demander un nouveau.
 - Les PDF donnés n'ont pas de nom de patient, seulement un code comme P01. J'ai donc écrit « ce numéro de téléphone = ce code » dans `config.json`.
+
+
+## Infrastructure et CI/CD
+
+### Terraform (`infra/main.tf`) : proposé, jamais appliqué
+Esquisse pour Google Cloud : un service Cloud Run relié à son compte de service, des secrets dans Secret Manager, et l'image, le projet et la région en variables. Les autres ressources (base de données, stockage, journaux, déploiement sans clé) sont décrites en commentaires avec leur rôle et leurs dépendances.
+
+### Pipeline GitHub Actions (`.github/workflows/ci.yml`)
+- **Déclencheurs** : envoi sur `main` et pull request.
+- **Tâche `test`** : installe les dépendances, lance `python -m pytest -q`. Si un test échoue, tout s'arrête.
+- **Tâche `docker-build`** : dépend de `test`, construit l'image du `Dockerfile`.
+- Testé : les tests (en local). Proposé : le résultat sur GitHub Actions à vérifier dans l'onglet Actions.
+
+### Déploiement : proposé, non activé
+```yaml
+  deploy:
+    needs: docker-build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions: { contents: read, id-token: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.WIF_PROVIDER }}
+          service_account: ${{ vars.DEPLOY_SA }}
+      - uses: google-github-actions/deploy-cloudrun@v2
+        with:
+          service: medecin-ordonnances
+          region: europe-west1
+          image: ${{ vars.IMAGE }}:${{ github.sha }}
+```
+Ce déploiement s'arrête si les tests ou la construction échouent. Il exige un projet Google Cloud, qui n'est pas configuré ici.
