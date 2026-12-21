@@ -1,0 +1,5 @@
+[
+  {"ref": "STD",  "nom": "Standard",               "surface_m2": "3",   "prix_centimes": 920,  "stock": 40},
+  {"ref": "HYD",  "nom": "Hydrofuge grand format", "surface_m2": "3",   "prix_centimes": 1480, "stock": 12},
+  {"ref": "MINI", "nom": "Hydrofuge compacte",     "surface_m2": "1.5", "prix_centimes": 890,  "stock": 20}
+]
