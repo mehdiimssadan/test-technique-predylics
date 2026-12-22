@@ -28,9 +28,6 @@ Une IA comprend très bien « finalement cinq plaques hydrofuges grand format »
 | Robot 1 : l'IA qui comprend les messages (Gemini) | `piolet/agent.py` | Fait et testé avec un faux modèle. Essai avec le vrai Gemini : **[À CONFIRMER]** |
 | Robot 1 : messages vocaux | `piolet/vocal.py` | Fait et testé avec un faux modèle. Essai réel : **[À CONFIRMER]** |
 | Robot 1 : réception et réponse WhatsApp | `piolet/traitement.py`, `piolet/app.py` | Fait et testé automatiquement. Essai réel : **[À CONFIRMER]** |
-
-
-
 | **Robot 2 :** réception des messages | `medecin/app.py` | Fait et essayé sur WhatsApp |
 | Robot 2 : règles de décision | `medecin/logic.py` | Fait et essayé sur WhatsApp |
 | Robot 2 : liste des patients (modifiable) | `medecin/config.json` | Fait |
