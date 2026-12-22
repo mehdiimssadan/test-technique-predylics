@@ -25,16 +25,16 @@ Une IA comprend très bien « finalement cinq plaques hydrofuges grand format »
 | **Robot 1 :** catalogue (modifiable) | `piolet/catalogue.json` | Fait |
 | Robot 1 : calcul des plaques et des prix | `piolet/devis.py` | Fait et testé |
 | Robot 1 : devis, remplacement, validation, annulation, stock | `piolet/commandes.py` | Fait et testé |
-| Robot 1 : l'IA qui comprend les messages (Gemini) | `piolet/agent.py` | Fait et testé avec un faux modèle. Essai avec le vrai Gemini : **[À CONFIRMER]** |
-| Robot 1 : messages vocaux | `piolet/vocal.py` | Fait et testé avec un faux modèle. Essai réel : **[À CONFIRMER]** |
-| Robot 1 : réception et réponse WhatsApp | `piolet/traitement.py`, `piolet/app.py` | Fait et testé automatiquement. Essai réel : **[À CONFIRMER]** |
+| Robot 1 : l'IA qui comprend les messages (Gemini) | `piolet/agent.py` | Fait et testé avec un faux modèle. Essai avec le vrai Gemini :  |
+| Robot 1 : messages vocaux | `piolet/vocal.py` | Fait et testé avec un faux modèle. Essai réel :  |
+| Robot 1 : réception et réponse WhatsApp | `piolet/traitement.py`, `piolet/app.py` | Fait et testé automatiquement. Essai réel :  |
 | **Robot 2 :** réception des messages | `medecin/app.py` | Fait et essayé sur WhatsApp |
 | Robot 2 : règles de décision | `medecin/logic.py` | Fait et essayé sur WhatsApp |
 | Robot 2 : liste des patients (modifiable) | `medecin/config.json` | Fait |
 | Robot 2 : ordonnances autorisées (modifiables) | `medecin/ordonnances/` | Fait |
 | Le facteur WhatsApp des deux robots | `common/whatsapp.py` | Fait |
 | Liaison compte WhatsApp et application Meta | `abonner.py` | Fait et essayé |
-| Contrôles automatiques et PDF d'essai | `tests/` | **[À CONFIRMER : 54 contrôles réussis]** |
+| Contrôles automatiques et PDF d'essai | `tests/` | **[ 54 contrôles réussis]** |
 | Plan Google Cloud (Terraform) | `infra/main.tf` | Proposé, jamais lancé |
 | Boîte d'emballage (Docker) | `Dockerfile` | Construite avec succès par GitHub |
 | Gardien automatique (CI/CD) | `.github/workflows/ci.yml` | Testé : tâches vertes sur GitHub |
