@@ -4,3 +4,4 @@ httpx
 pypdf
 pytest
 python-dotenv
+google-genai
